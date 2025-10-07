@@ -1,0 +1,7 @@
+﻿namespace Academy.User.Application.Users.Commands.UserLogin;
+
+public class LoginUserCommandRequest
+{
+    public string email {  get; set; } = string.Empty;
+    public string password {  get; set; } = string.Empty;
+}
