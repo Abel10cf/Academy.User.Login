@@ -1,5 +1,4 @@
-﻿using Academy.Users.Domain.Entities.UserEntity;
-using Academy.Users.Domain.Entities.UserEntity.Models;
+﻿using Academy.Users.Domain.Entities.UserEntity.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Academy.Users.Infrastructure.Persistence.Context;

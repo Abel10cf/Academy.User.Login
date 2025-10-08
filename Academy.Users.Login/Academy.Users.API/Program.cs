@@ -13,6 +13,10 @@ using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+// DI registrations
+builder.Services.AddScoped<IJwtService, JwtService>();
+
  
 // Agregar servicios de Swagger
 builder.Services.AddEndpointsApiExplorer();

@@ -1,3 +1,4 @@
+using Academy.Users.Application.Services.JwtServices;
 ﻿using Academy.Users.Domain.Entities.UserEntity.Repositories;
 using Academy.Users.Domain.Exceptions;
 using Academy.Users.Domain.Services.PasswordHashes;
@@ -10,11 +11,13 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
 {
     private readonly IUserRepository _userRepository;
     private readonly IPasswordHasher _passwordHasher;
+    private readonly IJwtService _jwtService;
 
-    public LoginUserCommandHandler(IUserRepository userRepository, IPasswordHasher passwordHasher)
+    public LoginUserCommandHandler(IUserRepository userRepository, IPasswordHasher passwordHasher, IJwtService jwtService)
     {
         _userRepository = userRepository;
         _passwordHasher = passwordHasher;
+        _jwtService = jwtService;
     }
 
     public async Task<Result<LoginUserCommandResponse>> Handle(LoginUSerCommand request, CancellationToken cancellationToken)
@@ -30,7 +33,7 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
         // Buscar usuario
         var user = await _userRepository.GetByEmailAsync(req.email);
 
-        // 401 - Credenciales inválidas (ahora usando hash)
+        // 401 - Credenciales inválidas (usando hash)
         if (user == null || !_passwordHasher.VerifyPassword(req.password, user.PasswordHash))
         {
             throw new InvalidCredentialsException("Credenciales inválidas");
@@ -49,7 +52,7 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
             FirstName = user.FirstName,
             LastName = user.LastName,
             Email = user.Email,
-            Token = string.Empty, // token temporalmente vacío
+            Token = _jwtService.GenerateToken(user.Email, user.UserId),
             Message = "Autenticación exitosa",
             HttpStatus = 200
         };

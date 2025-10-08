@@ -31,17 +31,17 @@ public static class UsersModule
         if (result.Value == null)
             return Results.Content("Usuario bloqueado o inactivo");
 
-        return Results.Created($"{BASE_URL}{result.Value.UserId}", result.Value);
+        return Results.Ok(result.Value);
     }
 
-    // Endpoint TEMPORAL para actualizar contraseñas a hash
+    // Endpoint TEMPORAL para actualizar contraseas a hash
     private static async Task<IResult> HashPasswordsTemp(
         AppDbContext db,
         IPasswordHasher hasher)
     {
         foreach (var user in db.Users)
         {
-            // Solo si la contraseña no está hasheada aún
+            // Solo si la contrasea no est hasheada an
             if (!user.PasswordHash.StartsWith("$2a$"))
             {
                 user.PasswordHash = hasher.HashPassword(user.PasswordHash);
@@ -49,6 +49,6 @@ public static class UsersModule
         }
 
         await db.SaveChangesAsync();
-        return Results.Ok("Contraseñas hasheadas correctamente");
+        return Results.Ok("Contraseas hasheadas correctamente");
     }
 }
