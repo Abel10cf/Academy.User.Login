@@ -3,5 +3,5 @@ using MediatR;
 
 namespace Academy.Users.Application.Users.Commands.UserLogin;
 
-public sealed record LoginUSerCommand(LoginUserCommandRequest request) : IRequest<Result<LoginUserCommandResponse>>;
+public sealed record LoginUserCommand(LoginUserCommandRequest request) : IRequest<Result<LoginUserCommandResponse>>;
 

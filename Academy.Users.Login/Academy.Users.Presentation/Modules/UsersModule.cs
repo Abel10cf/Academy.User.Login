@@ -1,4 +1,5 @@
 using Academy.Users.Application.Users.Commands.UserLogin;
+using Academy.Users.Domain.Entities.UserEntity.Models;
 using Academy.Users.Domain.Services.PasswordHashes;
 using Academy.Users.Infrastructure.Persistence.Context;
 using MediatR;
@@ -16,19 +17,19 @@ public static class UsersModule
     {
         var customerGroup = app.MapGroup(BASE_URL);
 
-        customerGroup.MapPost("login", CreateCustomer);
+        customerGroup.MapPost("login", userLogin);
 
         // Endpoint TEMPORAL para hashear contraseñas
         //customerGroup.MapPost("hash-passwords", HashPasswordsTemp);
     }
 
-    // EndPoint para el post
-    private static async Task<IResult> CreateCustomer(
+    // EndPoint para el método post (Login)
+    private static async Task<IResult> userLogin(
        [FromBody] LoginUserCommandRequest request,
        ISender sender,
        CancellationToken cancellationToken)
     {
-        var command = new LoginUSerCommand(request);
+        LoginUserCommand command = new LoginUserCommand(request);
         var result = await sender.Send(command, cancellationToken);
 
         if (result.Value == null)
@@ -37,14 +38,14 @@ public static class UsersModule
         return Results.Ok(result.Value);
     }
 
-    // Endpoint TEMPORAL para actualizar contraseas a hash
+    // EndPoint para hashear las contraseñas
     private static async Task<IResult> HashPasswordsTemp(
-        AppDbContext db,
-        IPasswordHasher hasher)
+     AppDbContext db,
+     IPasswordHasher hasher)
     {
-        foreach (var user in db.Users)
+        foreach (User user in db.Users)
         {
-            // Solo si la contrasea no est hasheada an
+
             if (!user.passwordHash.StartsWith("$2a$"))
             {
                 user.passwordHash = hasher.HashPassword(user.passwordHash);

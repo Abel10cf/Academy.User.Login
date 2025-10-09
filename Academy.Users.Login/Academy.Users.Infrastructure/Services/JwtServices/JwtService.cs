@@ -19,47 +19,35 @@ public class JwtService : IJwtService
 
     public string GenerateToken(string email, int userId)
     {
-        try
+        // Obtenemos configuración de JWT
+        var jwtSettings = _configuration.GetSection("JwtSettings");
+
+        var secretKey = jwtSettings["Secret"];
+        var issuer = jwtSettings["Issuer"];
+        var audience = jwtSettings["Audience"];
+        var expiresIn = int.TryParse(jwtSettings["ExpiresInMinutes"], out var e) ? e : 60;
+
+        // Creación de la clave y credenciales
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
+        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+        // Claims del token
+        var claims = new[]
         {
-            var jwtSettings = _configuration.GetSection("JwtSettings");
+            new Claim(JwtRegisteredClaimNames.Sub, email),
+            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new Claim("UserId", userId.ToString())
+        };
 
-            if (!jwtSettings.Exists())
-                throw new InvalidOperationException("No se encontró la sección JwtSettings en appsettings.json");
+        // Generación del token
+        var token = new JwtSecurityToken(
+            issuer,
+            audience,
+            claims,
+            expires: DateTime.UtcNow.AddMinutes(expiresIn),
+            signingCredentials: creds
+        );
 
-            var secretKey = jwtSettings["Secret"];
-            var issuer = jwtSettings["Issuer"];
-            var audience = jwtSettings["Audience"];
-
-            // Controlamos si ExpiresInMinutes es nulo o no numérico
-            var expiresInStr = jwtSettings["ExpiresInMinutes"];
-            if (!int.TryParse(expiresInStr, out int expiresIn))
-                expiresIn = 60; // valor por defecto
-
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
-            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-            var claims = new[]
-            {
-                    new Claim(JwtRegisteredClaimNames.Sub, email),
-                    new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-                    new Claim("UserId", userId.ToString())
-                };
-
-            var token = new JwtSecurityToken(
-                issuer,
-                audience,
-                claims,
-                expires: DateTime.UtcNow.AddMinutes(expiresIn),
-                signingCredentials: creds
-            );
-
-            return new JwtSecurityTokenHandler().WriteToken(token);
-        }
-        catch (Exception ex)
-        {
-            // Mostramos el error real en consola para debug
-            Console.WriteLine($"❌ Error generando token: {ex.Message}");
-            throw;
-        }
+        return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }

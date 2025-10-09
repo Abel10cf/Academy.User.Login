@@ -12,22 +12,14 @@ using Academy.Users.Presentation.Modules;
 using Microsoft.EntityFrameworkCore;
 
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-// DI registrations
+
 builder.Services.AddScoped<IJwtService, JwtService>();
-
- 
-// Agregar servicios de Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddApplication();
 builder.Services.AddScoped<IPasswordHasher, PasswordHasher>();
-builder.Services.AddScoped<IJwtService, JwtService>();
-
-
-
-// Aquí puedes registrar tus servicios de Application, Infrastructure, etc.
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -38,7 +30,7 @@ builder.Services.AddMediatR(cfg =>
 
 var app = builder.Build();
  
-// Configurar Swagger solo en desarrollo
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -54,7 +46,6 @@ app.UseMiddleware<ExceptionMiddleware>();
 app.UseHttpsRedirection();
 
 ModulesConfiguration.Configure(app);
-
 
  
 app.Run();

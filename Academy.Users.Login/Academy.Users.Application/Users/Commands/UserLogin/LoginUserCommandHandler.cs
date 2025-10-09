@@ -1,5 +1,6 @@
 using Academy.Users.Application.Services.JwtServices;
-﻿using Academy.Users.Domain.Entities.UserEntity.Repositories;
+using Academy.Users.Domain.Entities.UserEntity.Models;
+using Academy.Users.Domain.Entities.UserEntity.Repositories;
 using Academy.Users.Domain.Exceptions;
 using Academy.Users.Domain.Services.PasswordHashes;
 using Academy.Users.Domain.Shared;
@@ -7,7 +8,7 @@ using MediatR;
 
 namespace Academy.Users.Application.Users.Commands.UserLogin;
 
-public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<LoginUserCommandResponse>>
+public class LoginUserCommandHandler : IRequestHandler<LoginUserCommand, Result<LoginUserCommandResponse>>
 {
     private readonly IUserRepository _userRepository;
     private readonly IPasswordHasher _passwordHasher;
@@ -20,9 +21,9 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
         _jwtService = jwtService;
     }
 
-    public async Task<Result<LoginUserCommandResponse>> Handle(LoginUSerCommand request, CancellationToken cancellationToken)
+    public async Task<Result<LoginUserCommandResponse>> Handle(LoginUserCommand request, CancellationToken cancellationToken)
     {
-        var req = request.request;
+        LoginUserCommandRequest req = request.request;
 
         // 400 - Faltan datos
         if (req == null || string.IsNullOrWhiteSpace(req.email) || string.IsNullOrWhiteSpace(req.password))
@@ -31,7 +32,7 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
         }
 
         // Buscar usuario
-        var user = await _userRepository.GetByEmailAsync(req.email);
+        User user = await _userRepository.GetByEmailAsync(req.email);
 
         // 401 - Credenciales inválidas
         if (user == null || !_passwordHasher.VerifyPassword(req.password, user.passwordHash))
@@ -46,7 +47,7 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
         }
 
         // 200 - OK 
-        var response = new LoginUserCommandResponse
+        LoginUserCommandResponse response = new LoginUserCommandResponse
         {
             userId = user.userId,
             firstName = user.firstName,
