@@ -45,9 +45,9 @@ public static class UsersModule
         foreach (var user in db.Users)
         {
             // Solo si la contrasea no est hasheada an
-            if (!user.PasswordHash.StartsWith("$2a$"))
+            if (!user.passwordHash.StartsWith("$2a$"))
             {
-                user.PasswordHash = hasher.HashPassword(user.PasswordHash);
+                user.passwordHash = hasher.HashPassword(user.passwordHash);
             }
         }
 

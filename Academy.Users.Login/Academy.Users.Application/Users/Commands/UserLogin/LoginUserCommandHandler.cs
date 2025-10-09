@@ -34,13 +34,13 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
         var user = await _userRepository.GetByEmailAsync(req.email);
 
         // 401 - Credenciales inválidas
-        if (user == null || !_passwordHasher.VerifyPassword(req.password, user.PasswordHash))
+        if (user == null || !_passwordHasher.VerifyPassword(req.password, user.passwordHash))
         {
             throw new InvalidCredentialsException("Credenciales inválidas");
         }
 
         // 403 - Usuario bloqueado o inactivo
-        if (!string.Equals(user.Status, "ACTIVE", StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(user.status, "ACTIVE", StringComparison.OrdinalIgnoreCase))
         {
             throw new UnauthorizedAccessException("Usuario bloqueado o inactivo");
         }
@@ -48,13 +48,13 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
         // 200 - OK 
         var response = new LoginUserCommandResponse
         {
-            UserId = user.UserId,
-            FirstName = user.FirstName,
-            LastName = user.LastName,
-            Email = user.Email,
-            Token = _jwtService.GenerateToken(user.Email, user.UserId),
-            Message = "Autenticación exitosa",
-            HttpStatus = 200
+            userId = user.userId,
+            firstName = user.firstName,
+            lastName = user.lastName,
+            email = user.email,
+            token = _jwtService.GenerateToken(user.email, user.userId),
+            message = "Autenticación exitosa",
+            httpStatus = 200
         };
 
         return Result<LoginUserCommandResponse>.Success(response, "200");
