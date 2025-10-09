@@ -2,6 +2,7 @@
 
 namespace Academy.Users.Domain.Entities.UserEntity.Models;
 
+[Table("UsersLogin")]
 public class User
 {
     public int UserId { get; set; }

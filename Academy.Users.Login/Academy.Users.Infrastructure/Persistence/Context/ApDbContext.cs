@@ -11,6 +11,6 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<User>().ToTable("Users").HasKey(u => u.UserId);        
+        modelBuilder.Entity<User>().ToTable("UsersLogin").HasKey(u => u.UserId);        
     }
 }

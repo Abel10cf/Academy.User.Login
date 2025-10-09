@@ -17,6 +17,9 @@ public static class UsersModule
         var customerGroup = app.MapGroup(BASE_URL);
 
         customerGroup.MapPost("login", CreateCustomer);
+
+        // Endpoint TEMPORAL para hashear contraseñas
+        //customerGroup.MapPost("hash-passwords", HashPasswordsTemp);
     }
 
     // EndPoint para el post

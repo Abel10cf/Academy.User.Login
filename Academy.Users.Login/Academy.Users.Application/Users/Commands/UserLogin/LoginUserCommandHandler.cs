@@ -33,7 +33,7 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
         // Buscar usuario
         var user = await _userRepository.GetByEmailAsync(req.email);
 
-        // 401 - Credenciales inválidas (usando hash)
+        // 401 - Credenciales inválidas
         if (user == null || !_passwordHasher.VerifyPassword(req.password, user.PasswordHash))
         {
             throw new InvalidCredentialsException("Credenciales inválidas");
@@ -45,7 +45,7 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUSerCommand, Result<
             throw new UnauthorizedAccessException("Usuario bloqueado o inactivo");
         }
 
-        // 200 - OK (token por ahora vacío)
+        // 200 - OK 
         var response = new LoginUserCommandResponse
         {
             UserId = user.UserId,
