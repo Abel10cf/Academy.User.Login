@@ -2,11 +2,11 @@
 
 public class LoginUserCommandResponse
 {
-    public int UserId { get; set; }
-    public string FirstName { get; set; } = string.Empty;
-    public required string LastName { get; set; }
-    public required string Email { get; set; }
-    public required string Message { get; set; }
-    public required string Token { get; set; }
-    public required int HttpStatus { get; set; }
+    public int userId { get; set; }
+    public string firstName { get; set; } = string.Empty;
+    public required string lastName { get; set; }
+    public required string email { get; set; }
+    public required string message { get; set; }
+    public required string token { get; set; }
+    public required int httpStatus { get; set; }
 }
