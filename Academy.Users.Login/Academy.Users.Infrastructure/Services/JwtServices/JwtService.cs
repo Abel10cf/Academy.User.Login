@@ -28,8 +28,8 @@ public class JwtService : IJwtService
         var expiresIn = int.TryParse(jwtSettings["ExpiresInMinutes"], out var e) ? e : 60;
 
         // Creación de la clave y credenciales
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
-        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        SymmetricSecurityKey key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
+        SigningCredentials creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
         // Claims del token
         var claims = new[]

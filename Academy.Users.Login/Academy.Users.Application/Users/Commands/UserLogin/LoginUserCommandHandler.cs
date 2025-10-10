@@ -34,7 +34,7 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUserCommand, Result<
         // Buscar usuario
         User user = await _userRepository.GetByEmailAsync(req.email);
 
-        // 401 - Credenciales inválidas
+        // 401 - Credenciales inválidas o usuario no existe
         if (user == null || !_passwordHasher.VerifyPassword(req.password, user.passwordHash))
         {
             throw new InvalidCredentialsException("Credenciales inválidas");
