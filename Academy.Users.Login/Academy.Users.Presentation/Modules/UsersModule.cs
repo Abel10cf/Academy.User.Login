@@ -46,9 +46,9 @@ public static class UsersModule
         foreach (User user in db.Users)
         {
 
-            if (!user.passwordHash.StartsWith("$2a$"))
+            if (!user.PasswordHash.StartsWith("$2a$"))
             {
-                user.passwordHash = hasher.HashPassword(user.passwordHash);
+                user.PasswordHash = hasher.HashPassword(user.PasswordHash);
             }
         }
 

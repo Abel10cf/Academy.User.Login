@@ -26,22 +26,22 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUserCommand, Result<
         LoginUserCommandRequest req = request.request;
 
         // 400 - Faltan datos
-        if (req == null || string.IsNullOrWhiteSpace(req.email) || string.IsNullOrWhiteSpace(req.password))
+        if (req == null || string.IsNullOrWhiteSpace(req.Email) || string.IsNullOrWhiteSpace(req.Password))
         {
             throw new InvalidRequestDataException("Faltan datos en la petición");
         }
 
         // Buscar usuario
-        User user = await _userRepository.GetByEmailAsync(req.email);
+        User user = await _userRepository.GetByEmailAsync(req.Email);
 
         // 401 - Credenciales inválidas o usuario no existe
-        if (user == null || !_passwordHasher.VerifyPassword(req.password, user.passwordHash))
+        if (user == null || !_passwordHasher.VerifyPassword(req.Password, user.PasswordHash))
         {
             throw new InvalidCredentialsException("Credenciales inválidas");
         }
 
         // 403 - Usuario bloqueado o inactivo
-        if (!string.Equals(user.status, "ACTIVE", StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(user.Status, "ACTIVE", StringComparison.OrdinalIgnoreCase))
         {
             throw new UnauthorizedAccessException("Usuario bloqueado o inactivo");
         }
@@ -49,13 +49,13 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUserCommand, Result<
         // 200 - OK 
         LoginUserCommandResponse response = new LoginUserCommandResponse
         {
-            userId = user.userId,
-            firstName = user.firstName,
-            lastName = user.lastName,
-            email = user.email,
-            token = _jwtService.GenerateToken(user.email, user.userId),
-            message = "Autenticación exitosa",
-            httpStatus = 200
+            UserId = user.UserId,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            Email = user.Email,
+            Token = _jwtService.GenerateToken(user.Email, user.UserId),
+            Message = "Autenticación exitosa",
+            HttpStatus = 200
         };
 
         return Result<LoginUserCommandResponse>.Success(response, "200");
