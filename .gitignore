@@ -45,6 +45,3 @@ Thumbs.db
 # Archivos de Resharper
 _ReSharper*/
 *.DotSettings.user
-
-# Datos sensibles
-appsettings.Development.json
