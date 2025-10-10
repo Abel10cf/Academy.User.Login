@@ -19,7 +19,7 @@ public class JwtService : IJwtService
 
     public string GenerateToken(string email, int userId)
     {
-        // Obtenemos configuración de JWT
+        // Retrieve JWT configuration
         var jwtSettings = _configuration.GetSection("JwtSettings");
 
         var secretKey = jwtSettings["Secret"];
@@ -27,11 +27,11 @@ public class JwtService : IJwtService
         var audience = jwtSettings["Audience"];
         var expiresIn = int.TryParse(jwtSettings["ExpiresInMinutes"], out var e) ? e : 60;
 
-        // Creación de la clave y credenciales
+        // Create signing key and credentials
         SymmetricSecurityKey key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
         SigningCredentials creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
-        // Claims del token
+        // Define token claims
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, email),
@@ -39,7 +39,7 @@ public class JwtService : IJwtService
             new Claim("UserId", userId.ToString())
         };
 
-        // Generación del token
+        // Generate the token
         var token = new JwtSecurityToken(
             issuer,
             audience,

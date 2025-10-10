@@ -25,22 +25,22 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUserCommand, Result<
     {
         LoginUserCommandRequest req = request.request;
 
-        // 400 - Faltan datos
+        // 400 - Missing required data
         if (req == null || string.IsNullOrWhiteSpace(req.Email) || string.IsNullOrWhiteSpace(req.Password))
         {
             throw new InvalidRequestDataException("Faltan datos en la petición");
         }
 
-        // Buscar usuario
+        // Search for user
         User user = await _userRepository.GetByEmailAsync(req.Email);
 
-        // 401 - Credenciales inválidas o usuario no existe
+        // 401 - Invalid credentials or user does not exist
         if (user == null || !_passwordHasher.VerifyPassword(req.Password, user.PasswordHash))
         {
             throw new InvalidCredentialsException("Credenciales inválidas");
         }
 
-        // 403 - Usuario bloqueado o inactivo
+        // 403 - User blocked or inactive
         if (!string.Equals(user.Status, "ACTIVE", StringComparison.OrdinalIgnoreCase))
         {
             throw new UnauthorizedAccessException("Usuario bloqueado o inactivo");
