@@ -5,10 +5,10 @@ namespace Academy.Users.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructureService(this IServiceCollection services)
+    public static IServiceCollection addInfrastructureService(this IServiceCollection services)
     {
 
-        RepositoriesManager.AddRepositories(services);
+        RepositoriesManager.addRepositories(services);
 
         return services; 
     }

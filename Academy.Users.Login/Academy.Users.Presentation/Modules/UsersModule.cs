@@ -19,12 +19,15 @@ public static class UsersModule
 
         customerGroup.MapPost("login", userLogin);
 
+        // Endpoint TEMPORAL para hashear contraseñas
+        //customerGroup.MapPost("hash-passwords", HashPasswordsTemp);
     }
 
+    // EndPoint para el método post (Login)
     private static async Task<IResult> userLogin(
-    [FromBody] LoginUserCommandRequest request,
-    ISender sender,
-    CancellationToken cancellationToken)
+       [FromBody] LoginUserCommandRequest request,
+       ISender sender,
+       CancellationToken cancellationToken)
     {
         LoginUserCommand command = new LoginUserCommand(request);
         var result = await sender.Send(command, cancellationToken);
@@ -44,9 +47,9 @@ public static class UsersModule
         foreach (User user in db.Users)
         {
 
-            if (!user.PasswordHash.StartsWith("$2a$"))
+            if (!user.passwordHash.StartsWith("$2a$"))
             {
-                user.PasswordHash = hasher.HashPassword(user.PasswordHash);
+                user.passwordHash = hasher.HashPassword(user.passwordHash);
             }
         }
 
