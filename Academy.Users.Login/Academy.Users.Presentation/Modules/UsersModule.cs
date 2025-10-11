@@ -35,8 +35,7 @@ public static class UsersModule
         return Results.Ok(result.Value);
     }
 
-    // Temporary endpoint: only used to hash existing passwords.
-    // Not intended for regular use or production.
+    
     private static async Task<IResult> HashPasswordsTemp(
      AppDbContext db,
      IPasswordHasher hasher)
